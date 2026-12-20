@@ -106,6 +106,7 @@ fun VoiceHomeScreen(
     onOpenAlarm: () -> Unit,
     onOpenWifi: () -> Unit,
     onAskBattery: () -> Unit,
+    onOpenSetup: () -> Unit,
     onDismissNotice: () -> Unit,
     onClearStatusNotice: () -> Unit,
     modifier: Modifier = Modifier
@@ -313,6 +314,20 @@ fun VoiceHomeScreen(
                             ) {
                                 Text(
                                     text = stringResource(R.string.action_grant_mic),
+                                    color = colors.onErrorContainer
+                                )
+                            }
+                        } else if (
+                            notice.contains("api key", ignoreCase = true) ||
+                            notice.contains("app check", ignoreCase = true) ||
+                            notice.contains("firebase", ignoreCase = true)
+                        ) {
+                            TextButton(
+                                onClick = onOpenSetup,
+                                modifier = Modifier.testTag("open_api_setup_from_notice")
+                            ) {
+                                Text(
+                                    text = "API Key",
                                     color = colors.onErrorContainer
                                 )
                             }

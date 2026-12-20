@@ -274,6 +274,7 @@ private fun PyaariAppRoot(
                                 onOpenAlarm = viewModel::openAlarm,
                                 onOpenWifi = { viewModel.openSettingsPanel("wifi") },
                                 onAskBattery = viewModel::askBatteryStatus,
+                                onOpenSetup = viewModel::openSetup,
                                 onDismissNotice = viewModel::dismissSampleBanner,
                                 onClearStatusNotice = viewModel::clearNotice
                             )

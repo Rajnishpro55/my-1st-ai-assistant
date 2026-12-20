@@ -143,7 +143,7 @@ class GeminiTtsEngine {
             val track = AudioTrack.Builder()
                 .setAudioAttributes(
                     AudioAttributes.Builder()
-                        .setUsage(AudioAttributes.USAGE_ASSISTANT)
+                        .setUsage(AudioAttributes.USAGE_MEDIA)
                         .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
                         .build()
                 )
@@ -171,6 +171,7 @@ class GeminiTtsEngine {
                 return@withContext
             }
 
+            track.setVolume(AudioTrack.getMaxVolume())
             activeTrack = track
 
             try {

@@ -370,10 +370,11 @@ class AssistantViewModel(application: Application) : AndroidViewModel(applicatio
                 throw e
             } catch (e: Exception) {
                 Log.e(TAG, "AI reply failed", e)
+                val friendly = friendlyAiError(e, settings.isCustomApiActive)
                 _uiState.update {
                     it.copy(
                         voicePhase = VoicePhase.IDLE,
-                        statusNotice = e.localizedMessage ?: "Live AI reply failed. Please try again."
+                        statusNotice = friendly
                     )
                 }
             }
@@ -562,40 +563,61 @@ class AssistantViewModel(application: Application) : AndroidViewModel(applicatio
         val settings = _uiState.value.settings
         if (settings.useAiVoice) {
             speakWithGeminiAiVoice(
-                cacheKey = "${message.id}_${settings.voicePersona.id}_${message.mood.id}",
+                cacheKey = "${message.id}_${settings.voicePersona.id}_${message.mood.id}_${settings.isCustomApiActive}",
                 devanagariText = message.devanagari,
+                hinglishText = message.hinglish,
                 messageId = message.id,
                 persona = settings.voicePersona,
                 mood = message.mood
             )
         } else {
-            activeVoiceJob?.cancel()
-            geminiTtsEngine.stop()
-            val utteranceText = if (_uiState.value.isHindiTtsAvailable) {
-                message.devanagari
-            } else {
-                message.hinglish
-            }
-            val started = voiceManager.speak(
-                text = utteranceText,
-                utteranceId = "msg_${message.id}",
-                persona = settings.voicePersona
+            speakWithDeviceFallback(
+                devanagariText = message.devanagari,
+                hinglishText = message.hinglish,
+                messageId = message.id,
+                persona = settings.voicePersona,
+                notice = null
             )
-            if (started) {
-                _uiState.update {
-                    it.copy(
-                        voicePhase = VoicePhase.SPEAKING,
-                        isGeneratingVoice = false,
-                        speakingMessageId = message.id
-                    )
-                }
-            }
+        }
+    }
+
+    private fun speakWithDeviceFallback(
+        devanagariText: String,
+        hinglishText: String,
+        messageId: Long?,
+        persona: GirlVoicePersona,
+        notice: String?,
+        cancelActiveJob: Boolean = true
+    ) {
+        if (cancelActiveJob) {
+            activeVoiceJob?.cancel()
+            activeVoiceJob = null
+        }
+        geminiTtsEngine.stop()
+        val utteranceText = if (_uiState.value.isHindiTtsAvailable) {
+            devanagariText
+        } else {
+            hinglishText
+        }
+        val started = voiceManager.speak(
+            text = utteranceText,
+            utteranceId = if (messageId != null) "msg_$messageId" else "preview_${System.currentTimeMillis()}",
+            persona = persona
+        )
+        _uiState.update {
+            it.copy(
+                voicePhase = if (started) VoicePhase.SPEAKING else VoicePhase.IDLE,
+                isGeneratingVoice = false,
+                speakingMessageId = if (started) messageId else null,
+                statusNotice = notice
+            )
         }
     }
 
     private fun speakWithGeminiAiVoice(
         cacheKey: String,
         devanagariText: String,
+        hinglishText: String,
         messageId: Long?,
         persona: GirlVoicePersona,
         mood: AssistantMood
@@ -665,28 +687,60 @@ class AssistantViewModel(application: Application) : AndroidViewModel(applicatio
                     }
                 )
             } catch (e: TimeoutCancellationException) {
-                Log.e(TAG, "AI girl voice generation timed out", e)
-                _uiState.update {
-                    it.copy(
-                        voicePhase = VoicePhase.IDLE,
-                        isGeneratingVoice = false,
-                        speakingMessageId = null,
-                        statusNotice = "AI girl voice banane mein timeout ho gaya. Dobara Suno dabao."
-                    )
-                }
+                Log.e(TAG, "AI girl voice generation timed out; falling back to device voice", e)
+                speakWithDeviceFallback(
+                    devanagariText = devanagariText,
+                    hinglishText = hinglishText,
+                    messageId = messageId,
+                    persona = persona,
+                    notice = "AI voice timeout hua, isliye phone ki Hindi voice se bol rahi hoon.",
+                    cancelActiveJob = false
+                )
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                Log.e(TAG, "AI girl voice synthesis failed", e)
-                _uiState.update {
-                    it.copy(
-                        voicePhase = VoicePhase.IDLE,
-                        isGeneratingVoice = false,
-                        speakingMessageId = null,
-                        statusNotice = "AI voice error: ${e.localizedMessage ?: "Failed to generate voice."}"
-                    )
-                }
+                Log.e(TAG, "AI girl voice synthesis failed; falling back to device voice", e)
+                val notice = friendlyAiError(
+                    error = e,
+                    usingCustomKey = _uiState.value.settings.isCustomApiActive,
+                    isVoiceFallback = true
+                )
+                speakWithDeviceFallback(
+                    devanagariText = devanagariText,
+                    hinglishText = hinglishText,
+                    messageId = messageId,
+                    persona = persona,
+                    notice = notice,
+                    cancelActiveJob = false
+                )
             }
+        }
+    }
+
+    private fun friendlyAiError(
+        error: Exception,
+        usingCustomKey: Boolean,
+        isVoiceFallback: Boolean = false
+    ): String {
+        val raw = error.localizedMessage.orEmpty().lowercase()
+        val isAppCheckOrAuth = !usingCustomKey && (
+            "app check" in raw ||
+                "403" in raw ||
+                "401" in raw ||
+                "attestation" in raw ||
+                "placeholder" in raw ||
+                "permission" in raw ||
+                "unauthenticated" in raw
+            )
+        return when {
+            isAppCheckOrAuth && isVoiceFallback ->
+                "Firebase App Check issue — phone ki Hindi voice se bol rahi hoon. Apni Gemini API Key lagao!"
+            isAppCheckOrAuth ->
+                "Firebase App Check ne sideloaded APK block kiya. Setup & API Key mein apni Gemini API key dalein."
+            isVoiceFallback ->
+                "AI voice busy thi — phone ki Hindi voice se bol rahi hoon."
+            else ->
+                error.localizedMessage ?: "Live AI reply failed. Please try again."
         }
     }
 
@@ -802,8 +856,9 @@ class AssistantViewModel(application: Application) : AndroidViewModel(applicatio
         val (hinglish, devanagari) = settings.voicePersona.introLine(settings.nickname)
         if (settings.useAiVoice) {
             speakWithGeminiAiVoice(
-                cacheKey = "preview_${settings.voicePersona.id}_${settings.mood.id}_${settings.nickname.trim()}",
+                cacheKey = "preview_${settings.voicePersona.id}_${settings.mood.id}_${settings.nickname.trim()}_${settings.isCustomApiActive}",
                 devanagariText = devanagari,
+                hinglishText = hinglish,
                 messageId = null,
                 persona = settings.voicePersona,
                 mood = settings.mood
