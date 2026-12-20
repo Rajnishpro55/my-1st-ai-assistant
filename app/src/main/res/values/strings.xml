@@ -1,0 +1,94 @@
+<resources>
+    <string name="app_name">Pyaari</string>
+    <string name="app_subtitle">Aapki Meethi Hindi Saathi</string>
+
+    <string name="nav_voice">Voice</string>
+    <string name="nav_chat">Baatein</string>
+    <string name="nav_settings">Setting</string>
+
+    <string name="sample_ai_notice_title">Sample Hindi Replies</string>
+    <string name="sample_ai_notice_body">Live AI replies ke liye Firebase setup chahiye. Abhi pyaari sample Hindi responses aur real voice bol rahi hoon.</string>
+    <string name="sample_badge">Sample</string>
+
+    <string name="status_idle">Tap karke mujhse pyaar se baat karo…</string>
+    <string name="status_listening">Sun rahi hoon Sir…</string>
+    <string name="status_thinking">Soch rahi hoon…</string>
+    <string name="status_generating_voice">Meethi AI voice bana rahi hoon…</string>
+    <string name="status_speaking">Bol rahi hoon aapke liye…</string>
+    <string name="status_mic_denied">Mic permission nahi mili. Neeche likh kar baat karo.</string>
+    <string name="status_stt_unavailable">Is device par voice recognition uplabdh nahi hai. Neeche likh kar baat karo.</string>
+    <string name="status_tts_missing">Hindi voice pack nahi mila; default voice se bol rahi hoon.</string>
+
+    <string name="action_speak">Speak</string>
+    <string name="action_stop">Stop</string>
+    <string name="action_replay">Suno</string>
+    <string name="action_send">Bhejo</string>
+    <string name="action_clear_chat">Baatein saaf karo</string>
+    <string name="action_test_voice">Meri meethi awaaz suno</string>
+    <string name="action_grant_mic">Mic allow karo</string>
+    <string name="action_dismiss">Band karo</string>
+
+    <string name="hint_message_input">Hindi ya Hinglish mein likho…</string>
+    <string name="quick_prompts_title">Chhote Pyaare Sawaal</string>
+
+    <string name="settings_title">Awaaz &amp; Mood</string>
+    <string name="settings_name_label">Pyaara Naam (aapko kya bulau?)</string>
+    <string name="settings_name_hint">Apna pyaara naam likho</string>
+    <string name="settings_mood_label">Mera Mood Chuno</string>
+    <string name="settings_script_label">Likhai Ka Andaaz</string>
+    <string name="settings_voice_section">Meethi Girl Voice Profiles</string>
+    <string name="settings_girl_voice_label">Nayi Girl Voice Chuno</string>
+    <string name="settings_install_voices">Aur Hindi Girl Voices download karo</string>
+    <string name="settings_pitch_label">Awaaz Ki Mithaas (Pitch)</string>
+    <string name="settings_rate_label">Bolne Ki Raftar (Speed)</string>
+    <string name="settings_auto_speak_title">Jawaab khud bolkar sunao</string>
+    <string name="settings_auto_speak_subtitle">Har naye reply ko Hindi voice mein apne aap padho</string>
+    <string name="settings_dark_theme_title">Velvet Night Theme</string>
+    <string name="settings_dark_theme_subtitle">Off karne par gulabi daylight theme milegi</string>
+    <string name="settings_voice_picker_label">Device Hindi Voice Engine</string>
+    <string name="settings_voice_default">Auto (Best Female Hindi Voice)</string>
+    <string name="settings_ai_voice_title">Live AI Neural Girl Voice</string>
+    <string name="settings_ai_voice_subtitle">Real human-like Hindi girl voices (Aoede, Leda, Zephyr, Kore)</string>
+    <string name="settings_firebase_card_title">Live AI Connected</string>
+    <string name="settings_firebase_card_body">Firebase AI Logic chalu hai! Aapki Pyaari saathi live Hindi jawaab de rahi hai aur 4 real neural girl voices (Ananya, Meera, Kavya, Riya) mein baat karti hai.</string>
+    <string name="voice_switcher_title">AI Girl Voice Chuno</string>
+
+    <string name="chat_empty_title">Chalo baatein shuru karein!</string>
+    <string name="chat_empty_body">Mic dabayein ya neeche ek pyaara message likhein.</string>
+    <string name="chat_header_subtitle">Hamesha aapke liye online</string>
+
+    <string name="phone_controls_title">Phone Control Shortcuts</string>
+    <string name="setup_title">Hello Sir! Pyaari Setup</string>
+    <string name="setup_subtitle">Shuru karne se pehle zaroori permissions aur AI connection check kar lein</string>
+    <string name="setup_permissions_title">Enable Permissions &amp; Controls</string>
+    <string name="setup_mic_title">Microphone (Hindi Voice)</string>
+    <string name="setup_mic_subtitle">Aapki awaaz aur commands sunne ke liye</string>
+    <string name="setup_torch_title">Flashlight / Torch</string>
+    <string name="setup_torch_ready">Bina extra permission ke tayyar hai</string>
+    <string name="setup_torch_unavailable">Is device mein flash available nahi hai</string>
+    <string name="setup_apps_title">Apps, Alarm &amp; Settings</string>
+    <string name="setup_apps_subtitle">YouTube, WhatsApp, Camera, Alarm, Wi-Fi ready</string>
+    <string name="setup_tts_title">Hindi Voice Engine</string>
+    <string name="setup_tts_ready">Hindi voice pack ready hai</string>
+    <string name="setup_tts_subtitle">Backup Hindi voice settings check karein</string>
+    <string name="setup_ai_title">AI Connection &amp; Optional API Key</string>
+    <string name="setup_firebase_mode_title">Firebase AI Logic (Default)</string>
+    <string name="setup_firebase_mode_body">Already connected! Bina koi API key daale 4 real girl voices chalti hain.</string>
+    <string name="setup_custom_api_title">Apni Gemini API Key Use Karein (Optional)</string>
+    <string name="setup_custom_api_body">Agar aap apni personal API key dalna chahein to yahan add karein</string>
+    <string name="api_key_label">Personal Gemini API Key</string>
+    <string name="api_key_hint">Apni Gemini API key yahan paste karein</string>
+    <string name="api_key_privacy_note">Aapki key sirf is phone mein private storage mein save hoti hai aur seedha Google API header se jaati hai.</string>
+    <string name="setup_start_button">Shuru karo (Start Pyaari)</string>
+    <string name="setup_skip_button">Skip / Baad mein</string>
+    <string name="settings_setup_card_title">Setup, Permissions &amp; API Key</string>
+    <string name="settings_setup_open_button">Setup &amp; API Key Page Kholo</string>
+    <string name="settings_sliders_ai_note">Note: Pitch &amp; Speed sliders sirf Device TTS mode mein kaam karte hain. Live AI Voice automatic sweet studio tone use karti hai.</string>
+
+    <string name="cd_avatar">Pyaari glowing rose lotus companion avatar</string>
+    <string name="cd_mic_button">Tap to speak in Hindi</string>
+    <string name="cd_stop_button">Stop listening or speaking</string>
+    <string name="cd_send_button">Send message</string>
+    <string name="cd_replay_message">Play message aloud in Hindi</string>
+    <string name="cd_clear_chat">Clear conversation</string>
+</resources>

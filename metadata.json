@@ -1,0 +1,6 @@
+{
+  "name": "Pyaari",
+  "description": "Sweet Hindi AI voice assistant with a warm, lovely mood and expressive voice replies.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
